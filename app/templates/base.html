@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}zenki's world{% endblock %}</title>
+
+  <!-- Google Fonts: Cinzel Decorative + Sawarabi Mincho -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Sawarabi+Mincho&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── CSS Variables ─────────────────────────────────── */
+    :root {
+      --bg:           #0a0a12;
+      --bg2:          #0f0f1e;
+      --bg3:          #141428;
+      --surface:      #1a1a30;
+      --surface2:     #1f1f3a;
+      --border:       #2a2a50;
+      --border2:      #3a3a70;
+      --accent:       #c084fc;
+      --accent2:      #818cf8;
+      --accent3:      #f472b6;
+      --gold:         #fbbf24;
+      --text:         #e2e0ff;
+      --text-muted:   #8080aa;
+      --text-dim:     #4a4a7a;
+      --red:          #f87171;
+      --green:        #34d399;
+      --glow:         rgba(192, 132, 252, 0.15);
+      --glow2:        rgba(192, 132, 252, 0.05);
+    }
+
+    /* ── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sawarabi Mincho', serif;
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated starfield background ─────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(129,140,248,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(192,132,252,0.08) 0%, transparent 40%),
+        radial-gradient(ellipse at 60% 80%, rgba(244,114,182,0.05) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Navigation ─────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,18,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-brand {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 20px rgba(192,132,252,0.5);
+      transition: text-shadow 0.3s;
+    }
+    .nav-brand:hover { text-shadow: 0 0 30px rgba(192,132,252,0.9); }
+
+    .nav-brand span {
+      color: var(--accent3);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      font-family: 'Share Tech Mono', monospace;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-user {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+    .nav-user .username { color: var(--gold); }
+
+    /* ── Main content ───────────────────────────────────── */
+    main {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    /* ── Typography ─────────────────────────────────────── */
+    h1, h2, h3 {
+      font-family: 'Cinzel Decorative', cursive;
+      letter-spacing: 0.05em;
+    }
+
+    h1 { font-size: 2rem; color: var(--accent); margin-bottom: 0.5rem; }
+    h2 { font-size: 1.4rem; color: var(--accent2); margin-bottom: 0.75rem; }
+    h3 { font-size: 1.1rem; color: var(--gold); margin-bottom: 0.5rem; }
+
+    p { margin-bottom: 1rem; color: var(--text); }
+
+    a { color: var(--accent2); transition: color 0.2s; }
+    a:hover { color: var(--accent); }
+
+    /* ── Cards / Panels ─────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border2);
+      box-shadow: 0 0 20px var(--glow2);
+    }
+
+    .card-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+      display: block;
+    }
+    .card-title:hover { color: var(--accent3); }
+
+    .card-meta {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── Decorative divider ─────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+      position: relative;
+    }
+    .divider::before {
+      content: '✦';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg);
+      padding: 0 0.75rem;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+    }
+
+    /* ── Forms ──────────────────────────────────────────── */
+    .form-group { margin-bottom: 1.25rem; }
+    label {
+      display: block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+      padding: 0.6rem 0.8rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 3px rgba(129,140,248,0.1);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+
+    /* ── Buttons ────────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1.4rem;
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); box-shadow: 0 4px 15px var(--glow); }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid var(--red);
+    }
+    .btn-danger:hover { background: var(--red); color: var(--bg); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* ── Alerts ─────────────────────────────────────────── */
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .alert-error { background: rgba(248,113,113,0.1); border: 1px solid var(--red); color: var(--red); }
+    .alert-success { background: rgba(52,211,153,0.1); border: 1px solid var(--green); color: var(--green); }
+    .alert-info { background: rgba(192,132,252,0.1); border: 1px solid var(--accent); color: var(--accent); }
+
+    /* ── Runic/seal decoration ──────────────────────────── */
+    .seal {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 2rem;
+      letter-spacing: 0.5rem;
+      margin: 1.5rem 0;
+      opacity: 0.4;
+    }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+    footer span { color: var(--accent3); }
+
+    /* ── Utility ─────────────────────────────────────────── */
+    .mono { font-family: 'Share Tech Mono', monospace; }
+    .muted { color: var(--text-muted); }
+    .dim   { color: var(--text-dim); }
+    .gold  { color: var(--gold); }
+    .accent { color: var(--accent); }
+    .center { text-align: center; }
+    pre {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* ── Page entrance animation ────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    main { animation: fadeUp 0.4s ease both; }
+
+    /* ── Glowing border accent ──────────────────────────── */
+    .glow-border {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 20px var(--glow), inset 0 0 20px var(--glow2);
+    }
+  </style>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <nav>
+    <a href="{{ url_for('index') }}" class="nav-brand">zenki<span>'s</span> world</a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('blog') }}">Blog</a></li>
+      <li><a href="{{ url_for('lore') }}">Lore</a></li>
+      {% if session.get('role') == 'admin' %}
+      <li><a href="{{ url_for('admin_panel') }}" style="color: var(--gold);">⚙ Admin</a></li>
+      {% endif %}
+      {% if user %}
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      {% else %}
+      <li><a href="{{ url_for('login') }}">Login</a></li>
+      <li><a href="{{ url_for('register') }}">Register</a></li>
+      {% endif %}
+    </ul>
+    {% if user %}
+    <div class="nav-user">[ <span class="username">{{ user }}</span> ]</div>
+    {% else %}
+    <div class="nav-user dim">[ stranger ]</div>
+    {% endif %}
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <span>✦ zenki's world ✦</span> &nbsp;|&nbsp; a bounded realm &nbsp;|&nbsp; all rights reserved by the spirits
+  </footer>
+
+</body>
+</html>

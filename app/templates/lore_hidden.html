@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Hidden Chamber — zenki's world{% endblock %}
+{% block content %}
+<div class="seal" style="font-size: 3rem; opacity:1; margin-bottom:1rem;">🔮</div>
+<h1 style="text-align:center;">Hidden Chamber</h1>
+<div class="alert alert-info" style="margin: 2rem 0;">⚠ ADMIN EYES ONLY — This page is sealed from ordinary visitors.</div>
+
+<div class="card glow-border">
+  <h3>{{ page['title'] }}</h3>
+  <p style="white-space:pre-line; line-height:2;">{{ page['body'] }}</p>
+</div>
+
+<hr class="divider" />
+<div class="center">
+  <a href="{{ url_for('admin_preview') }}" class="btn btn-primary">Open the Preview Engine →</a>
+</div>
+{% endblock %}

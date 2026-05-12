@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} — zenki's world{% endblock %}
+{% block content %}
+<div style="text-align:center; padding:3rem 0;">
+  <div style="font-family:'Share Tech Mono',monospace; font-size:5rem; color:var(--text-dim); margin-bottom:0.5rem;">{{ code }}</div>
+  <h1 style="color:var(--red); margin-bottom:1rem;">
+    {% if code == 403 %}Forbidden Realm{% elif code == 404 %}Lost in the Void{% else %}The Spirits Erred{% endif %}
+  </h1>
+  <p class="muted" style="max-width:400px; margin:0 auto 2rem;">{{ msg }}</p>
+  <div class="seal">⸸ ⸸ ⸸</div>
+  <a href="{{ url_for('index') }}" class="btn btn-ghost">Return to Safety</a>
+</div>
+{% endblock %}

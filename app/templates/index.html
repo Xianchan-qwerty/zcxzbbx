@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}zenki's world — home{% endblock %}
+
+{% block content %}
+<div style="text-align:center; margin-bottom: 3rem;">
+  <div style="font-size:3.5rem; margin-bottom:0.5rem; filter: drop-shadow(0 0 20px rgba(192,132,252,0.5));">⛩</div>
+  <h1 style="font-size: 2.5rem; margin-bottom: 0.25rem;">zenki's world</h1>
+  <p class="muted mono" style="font-size:0.85rem; letter-spacing: 0.2em;">A BOUNDED REALM · EST. YEAR OF THE CRIMSON SEAL</p>
+  <div class="seal">⸸ ✦ ⸸</div>
+  <p style="max-width:520px; margin: 0 auto 2rem; color: var(--text-muted);">
+    Between the gates and the void, this world persists. Welcome, traveler.
+    The spirits are watching — they always are.
+  </p>
+</div>
+
+<hr class="divider" />
+
+<h2 style="margin-bottom: 1.5rem;">Recent Chronicles</h2>
+
+{% for post in posts %}
+<div class="card">
+  <a href="{{ url_for('blog_post', post_id=post['id']) }}" class="card-title">{{ post['title'] }}</a>
+  <div class="card-meta">{{ post['created_at'][:10] }}</div>
+  <p style="color:var(--text-muted); font-size:0.9rem;">
+    {{ post['content'][:160] | replace('\n', ' ') }}…
+  </p>
+</div>
+{% endfor %}
+
+<div style="text-align:center; margin-top:1rem;">
+  <a href="{{ url_for('blog') }}" class="btn btn-ghost">View All Chronicles →</a>
+</div>
+
+<hr class="divider" />
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:1.5rem;">
+  <div class="card" style="border-color: rgba(192,132,252,0.3);">
+    <h3>📖 The Lore</h3>
+    <p class="muted" style="font-size:0.9rem;">Explore the mythology of zenki's world — the guardians, the fractures, the seals.</p>
+    <a href="{{ url_for('lore') }}" class="btn btn-ghost" style="font-size:0.75rem; padding: 0.4rem 1rem;">Enter the Archives</a>
+  </div>
+  <div class="card" style="border-color: rgba(244,114,182,0.3);">
+    <h3>🌀 The Void</h3>
+    <p class="muted" style="font-size:0.9rem;">Some corners of this realm are sealed. Only those who know the old ways may pass.</p>
+    <span class="mono dim" style="font-size:0.8rem;">[ access restricted ]</span>
+  </div>
+</div>
+{% endblock %}

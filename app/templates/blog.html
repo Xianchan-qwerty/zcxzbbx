@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Chronicles — zenki's world{% endblock %}
+{% block content %}
+<h1>The Chronicles</h1>
+<p class="muted" style="margin-bottom:2rem; font-size:0.9rem;">All written records of zenki's world, in reverse order of inscription.</p>
+
+{% for post in posts %}
+<div class="card">
+  <a href="{{ url_for('blog_post', post_id=post['id']) }}" class="card-title">{{ post['title'] }}</a>
+  <div class="card-meta">ENTRY · {{ post['created_at'][:10] }}</div>
+  <p style="color:var(--text-muted); font-size:0.9rem; white-space:pre-line;">{{ post['content'][:200] | replace('\n', ' ') }}…</p>
+  <a href="{{ url_for('blog_post', post_id=post['id']) }}" class="btn btn-ghost" style="font-size:0.75rem; padding:0.35rem 0.9rem; margin-top:0.5rem;">Read →</a>
+</div>
+{% endfor %}
+{% endblock %}

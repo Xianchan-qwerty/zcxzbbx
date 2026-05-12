@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  zenkis-world:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zenkis-world
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+    read_only: false
+    # No internet access required after build
+    # Flag is baked into the image at /flag.txt

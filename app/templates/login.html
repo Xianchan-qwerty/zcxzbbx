@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Enter the Realm — zenki's world{% endblock %}
+{% block content %}
+<div style="max-width:400px; margin:0 auto;">
+  <div style="text-align:center; margin-bottom:2rem;">
+    <div style="font-size:2.5rem; margin-bottom:0.5rem;">🗝</div>
+    <h1>Enter the Realm</h1>
+    <p class="muted" style="font-size:0.9rem;">Speak your name and the spirit's password.</p>
+  </div>
+
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <div class="card">
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label>Spirit Name</label>
+        <input type="text" name="username" autocomplete="username" required placeholder="zenki..." />
+      </div>
+      <div class="form-group">
+        <label>Passphrase</label>
+        <input type="password" name="password" autocomplete="current-password" required placeholder="••••••••••••" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Cross the Gate</button>
+    </form>
+  </div>
+
+  <p class="center muted" style="font-size:0.85rem; margin-top:1rem;">
+    No account? <a href="{{ url_for('register') }}">Inscribe your name</a>
+  </p>
+</div>
+{% endblock %}

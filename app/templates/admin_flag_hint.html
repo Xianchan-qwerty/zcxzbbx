@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}The Seal — Admin{% endblock %}
+{% block content %}
+<div style="text-align:center; padding:2rem 0;">
+  <div style="font-size:3rem; margin-bottom:1rem;">🏴</div>
+  <h1 style="color:var(--gold);">The Crimson Seal</h1>
+  <p class="muted" style="max-width:450px; margin:1rem auto;">
+    The flag is not stored in a database. It lives deeper — in the system's spirit.
+    The preview engine knows the way. It renders all things, sees all things.
+  </p>
+  <div class="card" style="max-width:450px; margin:2rem auto; border-color:rgba(251,191,36,0.3);">
+    <p class="mono" style="font-size:0.85rem; color:var(--text-muted);">
+      Hint: The ancient texts speak of a file at the root of all things.<br/>
+      Its path is absolute. Its contents are what you seek.
+    </p>
+    <div class="seal" style="font-size:1.5rem; margin:1rem 0; opacity:0.7;">/ flag . txt</div>
+  </div>
+  <a href="{{ url_for('admin_preview') }}" class="btn btn-primary">Open Preview Engine →</a>
+</div>
+{% endblock %}

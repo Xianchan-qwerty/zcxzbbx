@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Inscribe Your Name — zenki's world{% endblock %}
+{% block content %}
+<div style="max-width:400px; margin:0 auto;">
+  <div style="text-align:center; margin-bottom:2rem;">
+    <div style="font-size:2.5rem; margin-bottom:0.5rem;">📜</div>
+    <h1>Inscribe Your Name</h1>
+    <p class="muted" style="font-size:0.9rem;">Bind your spirit to this world.</p>
+  </div>
+
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+  {% if success %}
+  <div class="alert alert-success">{{ success }} <a href="{{ url_for('login') }}">Login now →</a></div>
+  {% endif %}
+
+  <div class="card">
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="form-group">
+        <label>Spirit Name</label>
+        <input type="text" name="username" required placeholder="Choose your name..." />
+      </div>
+      <div class="form-group">
+        <label>Passphrase</label>
+        <input type="password" name="password" required placeholder="••••••••••••" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Bind to This Realm</button>
+    </form>
+  </div>
+
+  <p class="center muted" style="font-size:0.85rem; margin-top:1rem;">
+    Already inscribed? <a href="{{ url_for('login') }}">Enter the realm</a>
+  </p>
+</div>
+{% endblock %}

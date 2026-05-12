@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ post['title'] }} — zenki's world{% endblock %}
+{% block content %}
+<a href="{{ url_for('blog') }}" class="btn btn-ghost" style="font-size:0.75rem; padding:0.35rem 0.9rem; margin-bottom:2rem; display:inline-block;">← Chronicles</a>
+
+<div class="card glow-border">
+  <div class="card-meta">ENTRY · {{ post['created_at'][:10] }}</div>
+  <h1 style="font-size:1.6rem; margin-bottom:1rem;">{{ post['title'] }}</h1>
+  <hr class="divider" style="margin:1rem 0;" />
+  <div style="white-space: pre-line; line-height:2; color: var(--text);">{{ post['content'] }}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sealed — zenki's world{% endblock %}
+{% block content %}
+<div style="text-align:center; padding: 3rem 0;">
+  <div style="font-size:4rem; margin-bottom:1rem; opacity:0.6;">🔒</div>
+  <h1 style="color: var(--red);">Forbidden</h1>
+  <p class="muted" style="margin: 1rem auto; max-width:400px;">{{ hint }}</p>
+  <div class="seal">⸸ ⸸ ⸸</div>
+  <a href="{{ url_for('index') }}" class="btn btn-ghost">Return to the Threshold</a>
+</div>
+{% endblock %}

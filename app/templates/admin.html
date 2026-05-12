@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Admin Sanctum — zenki's world{% endblock %}
+{% block content %}
+<div style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem;">
+  <span style="font-size:2rem;">⚙</span>
+  <div>
+    <h1 style="color: var(--gold);">Admin Sanctum</h1>
+    <p class="mono dim" style="font-size:0.8rem;">Logged in as <span class="gold">{{ username }}</span></p>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem;">
+  <a href="{{ url_for('admin_preview') }}" class="card" style="text-decoration:none; border-color:rgba(192,132,252,0.4);">
+    <h3>🖋 Lore Preview Engine</h3>
+    <p class="muted" style="font-size:0.85rem;">Render and preview lore content using the template engine.</p>
+    <span class="btn btn-primary" style="font-size:0.75rem; padding:0.35rem 0.9rem; margin-top:0.5rem; display:inline-block;">Open Preview</span>
+  </a>
+  <a href="{{ url_for('lore_hidden') }}" class="card" style="text-decoration:none; border-color:rgba(251,191,36,0.4);">
+    <h3>🔮 Hidden Chamber</h3>
+    <p class="muted" style="font-size:0.85rem;">Access the sealed lore vault — admin only.</p>
+    <span class="btn btn-ghost" style="font-size:0.75rem; padding:0.35rem 0.9rem; margin-top:0.5rem; display:inline-block;">Enter</span>
+  </a>
+</div>
+
+<hr class="divider" />
+<h2>Registered Spirits</h2>
+<table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+  <thead>
+    <tr style="border-bottom:1px solid var(--border);">
+      <th style="text-align:left; padding:0.5rem; font-family:'Share Tech Mono',monospace; font-size:0.8rem; color:var(--text-muted);">ID</th>
+      <th style="text-align:left; padding:0.5rem; font-family:'Share Tech Mono',monospace; font-size:0.8rem; color:var(--text-muted);">USERNAME</th>
+      <th style="text-align:left; padding:0.5rem; font-family:'Share Tech Mono',monospace; font-size:0.8rem; color:var(--text-muted);">ROLE</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:0.5rem; font-family:'Share Tech Mono',monospace; font-size:0.85rem; color:var(--text-dim);">{{ u['id'] }}</td>
+      <td style="padding:0.5rem; font-family:'Share Tech Mono',monospace; font-size:0.85rem;">{{ u['username'] }}</td>
+      <td style="padding:0.5rem;">
+        <span style="font-family:'Share Tech Mono',monospace; font-size:0.75rem; padding:0.2rem 0.6rem; border-radius:3px;
+          {% if u['role'] == 'admin' %}background:rgba(251,191,36,0.15); color:var(--gold); border:1px solid rgba(251,191,36,0.3);
+          {% else %}background:rgba(128,128,170,0.1); color:var(--text-muted); border:1px solid var(--border);{% endif %}">
+          {{ u['role'] }}
+        </span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
